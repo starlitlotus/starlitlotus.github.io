@@ -13,7 +13,22 @@
 <style>
 *{box-sizing:border-box;margin:0}
 body{background:#0d1033;color:#f6ead0;font-family:Georgia,"Palatino Linotype",Palatino,serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;text-align:center}
-.art{width:100%;max-width:860px;display:block;-webkit-mask-image:radial-gradient(ellipse 50% 54% at 50% 46%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 50% 54% at 50% 46%,#000 70%,transparent 100%)}
+.stage{position:relative;background:#0d1033;width:100%;max-width:860px;aspect-ratio:1344/676;-webkit-mask-image:radial-gradient(ellipse 50% 54% at 50% 46%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 50% 54% at 50% 46%,#000 70%,transparent 100%)}
+.stage>*{position:absolute}
+.sky,.lotus{inset:0;width:100%;height:100%}
+.night{inset:0;animation:night 2.4s 2.6s both}
+.patch{left:30.506%;top:22.929%;width:39.435%}
+.lotus{clip-path:polygon(49.8% 28.3%,47.9% 32.8%,47.0% 36.5%,46.2% 42.5%,45.2% 40.5%,43.3% 38.5%,41.6% 37.3%,39.9% 36.8%,39.7% 41.6%,40.0% 45.1%,40.5% 47.8%,40.3% 48.5%,35.9% 48.1%,33.3% 49.1%,33.3% 50.1%,35.0% 55.0%,36.6% 58.1%,39.3% 61.5%,36.9% 63.5%,35.3% 65.5%,33.6% 69.1%,33.3% 70.7%,36.1% 72.0%,40.5% 71.4%,39.0% 78.1%,38.8% 83.0%,39.6% 83.0%,42.5% 81.4%,44.4% 79.4%,46.7% 76.0%,47.8% 83.0%,49.3% 87.0%,50.1% 88.0%,51.2% 85.7%,52.4% 82.0%,53.3% 75.9%,56.5% 80.2%,58.7% 81.8%,60.8% 82.7%,60.6% 77.7%,59.2% 71.3%,63.8% 71.4%,66.7% 70.1%,66.7% 69.4%,64.2% 64.2%,62.4% 62.1%,60.7% 60.9%,63.6% 57.2%,65.5% 53.4%,66.5% 50.4%,66.5% 49.7%,64.0% 48.7%,59.6% 49.0%,59.5% 46.3%,60.2% 41.0%,60.0% 36.8%,58.2% 37.3%,56.3% 38.6%,54.8% 40.4%,53.6% 42.5%,52.8% 36.7%,52.2% 33.9%,50.9% 30.0%,50.1% 28.3%);transform-origin:50% 58%;animation:fall 3.4s 4.2s cubic-bezier(.3,.6,.35,1) both,rest 6s 7.6s ease-in-out infinite}
+.sun{left:27%;top:12%;width:44%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff6d2 0 22%,#ffd36e 34%,#f59a3480 48%,#f59a3400 70%);mix-blend-mode:screen;animation:sun 5s both}
+canvas{inset:0;width:100%;height:100%}
+h1,.ask,nav{animation:up 1s .3s both}
+.ask{animation-delay:.5s}nav{animation-delay:.7s}
+@keyframes night{from{opacity:0}}
+@keyframes sun{0%{transform:scale(.05);opacity:0}45%{transform:scale(.8);opacity:1}62%{transform:scale(1.15);opacity:1}100%{transform:scale(1.5);opacity:0}}
+@keyframes fall{0%{transform:translate(9%,-105%) rotate(38deg) scale(.8)}35%{transform:translate(-6%,-62%) rotate(-20deg) scale(.88)}70%{transform:translate(3%,-20%) rotate(9deg) scale(.96)}92%{transform:translateY(1%) rotate(-1deg)}100%{transform:none}}
+@keyframes rest{50%{transform:translateY(-1%) rotate(1.2deg)}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.sun,canvas{display:none}}
 main{width:100%;display:flex;flex-direction:column;align-items:center;flex:1}
 h1{font-weight:400;font-size:clamp(2.5rem,8vw,4rem);line-height:1.1;margin-top:.05em}
 .ask{font-size:1.2rem;color:#cfc9ee;margin:.6rem 0 2rem}
@@ -31,7 +46,10 @@ footer{font:.875rem system-ui,sans-serif;color:#aaa4d4;padding:2.5rem 1rem 1.5re
 </head>
 <body>
 <main>
-<img class="art" src="https://cdn.shopify.com/s/files/1/0736/1134/6075/files/ChatGPT_Image_Dec_26_2025_08_53_16_PM.png?v=1766804016&amp;width=1344&amp;height=676&amp;crop=top" width="1344" height="676" alt="Orange and purple lotus resting in a golden crescent moon" style="height:auto">
+<div class="stage" role="img" aria-label="Stars gather, a sun becomes a crescent moon, and a lotus floats down to rest on it">
+<div class="night"><img class="sky" style="position:absolute" src="https://cdn.shopify.com/s/files/1/0736/1134/6075/files/ChatGPT_Image_Dec_26_2025_08_53_16_PM.png?v=1766804016&amp;width=1344&amp;height=676&amp;crop=top" alt=""><img class="patch" style="position:absolute" src="data:image/webp;base64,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" alt=""></div>
+<div class="sun"></div><canvas></canvas><img class="lotus" src="https://cdn.shopify.com/s/files/1/0736/1134/6075/files/ChatGPT_Image_Dec_26_2025_08_53_16_PM.png?v=1766804016&amp;width=1344&amp;height=676&amp;crop=top" alt="">
+</div>
 <h1>Starlit Lotus</h1>
 <p class="ask">What are you looking for?</p>
 <nav aria-label="Starlit Lotus sites">
@@ -40,5 +58,15 @@ footer{font:.875rem system-ui,sans-serif;color:#aaa4d4;padding:2.5rem 1rem 1.5re
 </nav>
 </main>
 <footer>&copy; 2026 Starlit Lotus</footer>
+<script>
+(()=>{const c=document.querySelector('canvas'),g=c.getContext('2d');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+c.width=1344;c.height=676;const R=Math.random,S=[...Array(170)].map(()=>{const a=R()*6.28,d=500+R()*500;return{a,d,r:R()*110,s:1+R()*2.6,t:R()*.9,w:R()*1.6-.8,p:R()*6,x:R()*1344,y:R()*640,h:R()<.65?'#ffc766':'#e9e4ff'}});
+const star=(x,y,s,o,h)=>{g.globalAlpha=o;g.fillStyle=h;g.beginPath();for(let i=0;i<8;i++){const q=i*.785,l=i%2?s*.45:s*2.6;g.lineTo(x+Math.cos(q)*l,y+Math.sin(q)*l)}g.fill()};
+let t0;const f=n=>{t0??=n;const t=(n-t0)/1e3;g.clearRect(0,0,1344,676);
+for(const s of S){const k=Math.min(1,Math.max(0,(t-s.t)/2.2)),e=k*k*(3-2*k);
+if(t<3.6){const d=s.d*(1-e)+s.r*e,a=s.a+s.w*e*2;star(660+Math.cos(a)*d,377+Math.sin(a)*d*.8,s.s*1.5,Math.min(1,k*3)*Math.max(0,Math.min(1,3.6-t)),s.h)}
+else if(s.p<1.6)star(s.x,s.y,s.s,Math.min(1,(t-3.6)/2)*Math.max(0,Math.sin(t*1.3+s.p*9))*.8,s.h)}
+requestAnimationFrame(f)};requestAnimationFrame(f)})()
+</script>
 </body>
 </html>
